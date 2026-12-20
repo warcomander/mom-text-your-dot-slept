@@ -18,9 +18,14 @@ def main() -> None:
     assert 1 <= len(ENTRY) <= 120
     assert len(ENTRY) == 99
     # New-skill discovery first, one-word panic punchline last.
+    # Four beats, each one escalation: learned maps, the dot slept at
+    # the ex's, father told, father learning maps now — then "Run".
     assert ENTRY.startswith("I learned maps today")
-    assert "Your dot slept" in ENTRY
-    assert ENTRY.endswith("Run")
+    assert "Your dot slept at your ex's" in ENTRY
+    assert "I told your father" in ENTRY
+    assert "He is learning maps now" in ENTRY
+    assert ENTRY.endswith(". Run")
+    assert ENTRY.count(". ") == 4
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
